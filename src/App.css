@@ -1,0 +1,310 @@
+#root {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+h1 {
+  color: #4a9eff;
+  margin-bottom: 0;
+}
+
+.subtitle {
+  color: #888;
+  margin-top: 0;
+  font-size: 0.9rem;
+}
+
+.main-content {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+canvas {
+  border: 2px solid #4a9eff;
+  border-radius: 8px;
+  box-shadow: 0 0 20px rgba(74, 158, 255, 0.3);
+}
+
+/* AI Panel */
+.ai-panel {
+  background: #1a1a2e;
+  padding: 1.5rem;
+  border-radius: 8px;
+  min-width: 320px;
+  text-align: left;
+}
+
+.ai-panel h2 {
+  color: #4a9eff;
+  margin: 0 0 1rem 0;
+  font-size: 1.1rem;
+  border-bottom: 1px solid #333;
+  padding-bottom: 0.5rem;
+}
+
+.ai-panel h3 {
+  color: #4a9eff;
+  margin: 1rem 0 0.5rem 0;
+  font-size: 0.9rem;
+}
+
+/* Scale Bars */
+.scale-bar {
+  margin-bottom: 1.25rem;
+}
+
+.scale-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+
+.scale-label {
+  font-weight: bold;
+  font-size: 0.85rem;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.scale-value {
+  font-family: monospace;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.scale-track {
+  position: relative;
+}
+
+.scale-marks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.scale-bar-bg {
+  position: relative;
+  height: 20px;
+  background: #0a0a15;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.scale-center {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #444;
+  transform: translateX(-50%);
+}
+
+.scale-fill {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  border-radius: 8px;
+  transition: all 0.1s ease-out;
+}
+
+.scale-thumb {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  transition: left 0.1s ease-out;
+}
+
+.scale-desc {
+  font-size: 0.7rem;
+  color: #666;
+  margin-top: 4px;
+  text-align: center;
+}
+
+.update-time {
+  font-size: 0.75rem;
+  color: #4aff4a;
+  text-align: center;
+  margin: 0.5rem 0;
+}
+
+/* State Box */
+.state-box {
+  background: #0a0a15;
+  padding: 0.75rem;
+  border-radius: 6px;
+  margin-top: 1rem;
+}
+
+.state-box h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.8rem;
+}
+
+.state-box pre {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #aaa;
+  overflow: auto;
+  max-height: 120px;
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.buttons button {
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  border: none;
+  background: #4a9eff;
+  color: white;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+
+.buttons button:hover:not(:disabled) {
+  background: #3a8eef;
+  transform: translateY(-1px);
+}
+
+.buttons button:disabled {
+  background: #444;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.buttons button.active {
+  background: #4aff4a;
+  color: #000;
+}
+
+/* History Box */
+.history-box {
+  margin-top: 1rem;
+}
+
+.history-list {
+  background: #0a0a15;
+  padding: 0.5rem;
+  border-radius: 6px;
+  max-height: 100px;
+  overflow-y: auto;
+}
+
+.history-item {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  margin: 0.25rem 0;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+.history-item.landed {
+  background: rgba(74, 255, 74, 0.2);
+  color: #4aff4a;
+}
+
+.history-item.crashed {
+  background: rgba(255, 74, 74, 0.2);
+  color: #ff4a4a;
+}
+
+.history-item.missed {
+  background: rgba(255, 170, 0, 0.2);
+  color: #ffaa00;
+}
+
+/* Weather box */
+.weather-box {
+  background: #0a0a15;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  margin: 0.75rem 0;
+}
+
+.weather-box h3 {
+  margin: 0 0 0.25rem 0;
+  font-size: 0.8rem;
+}
+
+.weather-box p {
+  margin: 0.2rem 0;
+  font-size: 0.85rem;
+}
+
+.weather-calm {
+  color: #4aff4a;
+}
+
+.weather-wind_left, .weather-wind_right {
+  color: #ff9900;
+  font-weight: bold;
+}
+
+/* Instructions */
+.instructions {
+  background: #1a1a2e;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  max-width: 600px;
+  font-size: 0.85rem;
+}
+
+.instructions p {
+  margin: 0 0 0.5rem 0;
+  color: #fff;
+}
+
+.instructions ol {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #aaa;
+}
+
+.instructions li {
+  margin: 0.25rem 0;
+}
+
+.instructions code {
+  background: #0a0a15;
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+  color: #ff6b35;
+}
+
+@media (max-width: 800px) {
+  .main-content {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .ai-panel {
+    width: 100%;
+    max-width: 400px;
+  }
+}
